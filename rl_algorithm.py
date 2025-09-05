@@ -22,7 +22,7 @@ class Reinforce(nn.Module):
 
         self.memory = Memory()
 
-        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        self.device = torch.device('cuda')
         self.to(self.device)
         self.train()
 
@@ -137,15 +137,15 @@ class A2C(Reinforce):
 class PPO(A2C):
     def __init__(
             self,
-            in_dim: int, out_dim: int,
-            hid_dim: int,
+            actor_net: nn.Module,
+            critic_net: nn.Module,
             gamma: float = 0.99,
             entropy_coef: float = 0.0,
             lam: float|None = None,
             n_step: int|None = None,
             clip_eps: float = 0.1,
     ):
-        super().__init__(in_dim, out_dim, hid_dim, gamma, entropy_coef, lam, n_step)
+        super().__init__(actor_net, critic_net, gamma, entropy_coef, lam, n_step)
 
         self.old_net = deepcopy(self.net)
 
